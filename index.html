@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gus-Eleniyan Enterprises - Premium Farm Products</title>
+    <meta name="description" content="Fresh farm products & plantain chips from Gus-Eleniyan Enterprises in Uso, Owo, Ondo State. Modern agriculture excellence.">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: linear-gradient(135deg, #4ade80, #22c55e);
+            --secondary: linear-gradient(135deg, #f59e0b, #d97706);
+            --accent: #fef3c7;
+            --glass: rgba(255,255,255,0.25);
+            --shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; 
+            line-height: 1.7; 
+            color: #1f2937; 
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+        }
+        header { 
+            background: var(--primary); 
+            color: white; 
+            padding: 1rem 0; 
+            position: fixed; 
+            width: 100%; 
+            top: 0; 
+            z-index: 1000; 
+            backdrop-filter: blur(20px);
+            box-shadow: var(--shadow);
+        }
+        nav { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            max-width: 1400px; 
+            margin: 0 auto; 
+            padding: 0 2rem; 
+        }
+        nav h1 { 
+            font-size: 2rem; 
+            font-weight: 800;
+            background: linear-gradient(45deg, #fef3c7, white);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        nav ul { display: flex; list-style: none; gap: 2rem; }
+        nav li { margin-left: 2rem; }
+        nav a { 
+            color: white; 
+            text-decoration: none; 
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        nav a:hover { 
+            color: var(--accent); 
+            transform: translateY(-2px);
+        }
+        nav a::after {
+            content: ''; position: absolute; width: 0; height: 2px; bottom: -5px; left: 0; background: var(--accent); transition: width 0.3s;
+        }
+        nav a:hover::after { width: 100%; }
+        .cart-icon {
+            position: relative;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        .cart-count {
+            position: absolute;
+            top: -8px; right: -8px;
+            background: #ef4444;
+            color: white;
+            border-radius: 50%;
+            width: 20px; height: 20px;
+            font-size: 0.8rem;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .hamburger { display: none; flex-direction: column; cursor: pointer; gap: 4px; }
+        .hamburger span { width: 28px; height: 3px; background: white; border-radius: 2px; transition: 0.3s; }
+        main { margin-top: 90px; }
+        .hero { 
+            background: linear-gradient(135deg, rgba(160, 184, 168, 0.9), rgba(176, 209, 188, 0.9)), 
+                        url('palm.jpg') center/cover; 
+            height: 80vh; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            justify-content: center; 
+            text-align: center; 
+            color: white; 
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
+            animation: shimmer 3s infinite;
+        }
+        @keyframes shimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+        .hero h2 { font-size: 4rem; font-weight: 900; margin-bottom: 1rem; z-index: 2; }
+        .hero p { font-size: 1.5rem; z-index: 2; }
+        section { padding: 6rem 2rem; max-width: 1400px; margin: 0 auto; }
+        h2 { 
+            text-align: center; 
+            margin-bottom: 4rem; 
+            color: #166534; 
+            font-size: 3.5rem; 
+            font-weight: 800;
+            position: relative;
+        }
+        h2::after {
+            content: ''; position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%);
+            width: 80px; height: 4px; background: var(--primary); border-radius: 2px;
+        }
+        .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; text-align: center; margin: 4rem 0; }
+        .stat { background: rgba(255,255,255,0.6); backdrop-filter: blur(10px); padding: 2rem; border-radius: 20px; box-shadow: var(--shadow); }
+        .stat-number { font-size: 3rem; font-weight: 900; background: var(--primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .products-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); 
+            gap: 2.5rem; 
+        }
+        .product-card { 
+            background: rgba(255,255,255,0.9); 
+            backdrop-filter: blur(20px); 
+            border-radius: 24px; 
+            overflow: hidden; 
+            box-shadow: var(--shadow); 
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(255,255,255,0.2);
+            position: relative; cursor: pointer;
+        }
+        .product-card:hover { 
+            transform: translateY(-15px) scale(1.02); 
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+        .product-card img { 
+            width: 100%; 
+            height: 220px; 
+            object-fit: cover; 
+            transition: transform 0.4s;
+        }
+        .product-card:hover img { transform: scale(1.1); }
+        .product-info { padding: 2rem; }
+        .product-info h3 { 
+            color: #166534; 
+            margin-bottom: 0.8rem; 
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+        .price { 
+            font-size: 2rem; 
+            color: #dc2626; 
+            font-weight: 900; 
+            margin: 1rem 0;
+        }
+        .btn { 
+            background: var(--primary); 
+            color: white; 
+            padding: 0.8rem 2rem; 
+            border: none; 
+            border-radius: 50px; 
+            font-weight: 600; 
+            cursor: pointer; 
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            font-size: 1rem;
+            width: 100%;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(74,222,128,0.4); }
+        .btn-secondary { background: var(--secondary); }
+        .services-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+            gap: 2rem; 
+        }
+        .service-card { 
+            text-align: center; 
+            padding: 3rem 2rem; 
+            background: rgba(255,255,255,0.8); 
+            backdrop-filter: blur(15px);
+            border-radius: 20px; 
+            transition: all 0.4s;
+            border: 1px solid rgba(255,255,255,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        .service-card::before {
+            content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: var(--primary); opacity: 0.1; transition: left 0.5s;
+        }
+        .service-card:hover::before { left: 0; }
+        .service-card:hover { transform: translateY(-10px); }
+        .service-card i { 
+            font-size: 4rem; 
+            color: #22c55e; 
+            margin-bottom: 1.5rem;
+            filter: drop-shadow(0 10px 20px rgba(34,197,94,0.3));
+        }
+        .contact form { 
+            max-width: 700px; 
+            margin: 0 auto; 
+            display: grid; 
+            gap: 1.5rem; 
+            background: rgba(255,255,255,0.9);
+            backdrop-filter: blur(20px);
+            padding: 3rem;
+            border-radius: 24px;
+            box-shadow: var(--shadow);
+        }
+        input, textarea { 
+            padding: 1.2rem; 
+            border: 2px solid #e5e7eb; 
+            border-radius: 16px; 
+            font-size: 1rem; 
+            transition: all 0.3s;
+            background: rgba(255,255,255,0.8);
+        }
+        input:focus, textarea:focus { 
+            outline: none; 
+            border-color: #22c55e; 
+            box-shadow: 0 0 0 3px rgba(34,197,94,0.1);
+            transform: translateY(-2px);
+        }
+        .cart-modal, .product-modal, .checkout-modal {
+            display: none; 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            background: rgba(0,0,0,0.8); 
+            z-index: 3000; 
+            backdrop-filter: blur(10px);
+        }
+        .modal-content { 
+            position: absolute; 
+            top: 50%; 
+            left: 50%; 
+            transform: translate(-50%, -50%); 
+            background: rgba(255,255,255,0.95); 
+            backdrop-filter: blur(30px);
+            padding: 3rem; 
+            border-radius: 24px; 
+            max-width: 600px; 
+            width: 90%; 
+            max-height: 80vh;
+            overflow-y: auto;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        .close { 
+            float: right; 
+            font-size: 2rem; 
+            cursor: pointer; 
+            color: #999; 
+        }
+        .close:hover { color: #333; }
+        footer { 
+            background: linear-gradient(135deg, #166534, #14532d); 
+            color: white; 
+            text-align: center; 
+            padding: 3rem 2rem; 
+            margin-top: 5rem;
+        }
+        .fade-in { opacity: 0; transform: translateY(50px); transition: all 0.8s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+        @media (max-width: 768px) { 
+            .hamburger { display: flex; } 
+            nav ul { 
+                display: none; 
+                position: absolute; 
+                top: 100%; 
+                left: 0; 
+                width: 100%; 
+                background: rgba(74,222,128,0.95); 
+                flex-direction: column; 
+                padding: 2rem; 
+                border-radius: 0 0 20px 20px;
+                backdrop-filter: blur(20px);
+            } 
+            nav ul.active { display: flex; } 
+            .hero h2 { font-size: 2.5rem; } 
+            section { padding: 4rem 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <h1><i class="fas fa-seedling"></i> Gus-Eleniyan Enterprises</h1>
+            <ul id="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="cart-icon" onclick="toggleCart()">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span><span></span><span></span>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero fade-in">
+            <h2>Premium Farm Fresh</h2>
+            <p>From our fields in Uso, Owo to your table. Quality you taste.</p>
+        </section>
+
+        <section id="stats" class="stats">
+            <div class="stat fade-in">
+                <div class="stat-number" data-target="5000">0</div>
+                <div>KG Produced Monthly</div>
+            </div>
+            <div class="stat fade-in">
+                <div class="stat-number" data-target="250">0</div>
+                <div>Happy Customers</div>
+            </div>
+            <div class="stat fade-in">
+                <div class="stat-number" data-target="15">0</div>
+                <div>Years Experience</div>
+            </div>
+        </section>
+
+        <section id="products">
+            <h2>Our Premium Products</h2>
+            <div class="products-grid">
+                <div class="product-card fade-in" onclick="openProductModal(0)">
+                    <img src="https://images.unsplash.com/photo-1607305385687-7ef1f522283b?w=400&h=220&fit=crop" alt="Organic Yam">
+                    <div class="product-info">
+                        <h3>Organic Yam</h3>
+                        <p>Freshly harvested, nutrient-rich yams straight from our fields.</p>
+                        <div class="price">₦5,000 / bag</div>
+                        <button class="btn" onclick="event.stopPropagation(); addToCart(0)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-card fade-in" onclick="openProductModal(1)">
+                    <img src="https://images.unsplash.com/photo-1601001732060-0dddc0e912fe?w=400&h=220&fit=crop" alt="Poultry">
+                    <div class="product-info">
+                        <h3>Free-Range Poultry</h3>
+                        <p>Healthy chickens raised sustainably with natural feed.</p>
+                        <div class="price">₦3,500 each</div>
+                        <button class="btn" onclick="event.stopPropagation(); addToCart(1)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-card fade-in" onclick="openProductModal(2)">
+                    <img src="https://images.unsplash.com/photo-1606853739667-0b68492e998e?w=400&h=220&fit=crop" alt="Palm Oil">
+                    <div class="product-info">
+                        <h3>Pure Palm Oil</h3>
+                        <p>100% natural, locally pressed red palm oil.</p>
+                        <div class="price">₦2,800 / liter</div>
+                        <button class="btn" onclick="event.stopPropagation(); addToCart(2)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-card fade-in" onclick="openProductModal(3)">
+                    <img src="https://images.unsplash.com/photo-1587496476512-9e8f2d9a9d1a?w=400&h=220&fit=crop" alt="Plantain Chips">
+                    <div class="product-info">
+                        <h3>Plantain Chips Production</h3>
+                        <p>Crispy golden plantain chips made fresh daily with premium spices.</p>
+                        <div class="price">₦1,200 / pack</div>
+                        <button class="btn btn-secondary" onclick="event.stopPropagation(); addToCart(3)"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="services">
+            <h2>What We Do Best</h2>
+            <div class="services-grid">
+                <div class="service-card fade-in">
+                    <i class="fas fa-seedling"></i>
+                    <h3>Crop Farming</h3>
+                    <p>High-yield organic vegetables, tubers, and grains using sustainable methods.</p>
+                </div>
+                <div class="service-card fade-in">
+                    <i class="fas fa-tractor"></i>
+                    <h3>Livestock</h3>
+                    <p>Poultry, goats, and fish farming with modern best practices.</p>
+                </div>
+                <div class="service-card fade-in">
+                    <i class="fas fa-shipping-fast"></i>
+                    <h3>Fast Delivery</h3>
+                    <p>Reliable delivery across Owo, Ondo State and surrounding areas.</p>
+                </div>
+                <div class="service-card fade-in">
+                    <i class="fas fa-users"></i>
+                    <h3>Farm Training</h3>
+                    <p>Workshops on modern farming techniques and agro-processing.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2>Get In Touch</h2>
+            <!-- REPLACE YOUR_EMAIL@gmail.com WITH YOUR ACTUAL EMAIL -->
+            <form action="https://formsubmit.co/emmanueljoe24@gmail.com" method="POST">
+                <input type="text" name="name" placeholder="Your Name" required>
+                <input type="email" name="_email" placeholder="Your Email" required>
+                <input type="tel" name="_phone" placeholder="Phone Number">
+                <input type="text" name="_subject" placeholder="Subject" value="New Message from Gus-Eleniyan Enterprises Website">
+                <textarea name="message" placeholder="Tell us about your order or inquiry..." rows="6" required></textarea>
+                <input type="hidden" name="_next" value="https://formsubmit.co/thankyou">
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="_template" value="table">
+                <input type="hidden" name="_autocomplete" value="off">
+                <button type="submit" class="btn"><i class="fas fa-paper-plane"></i> Send Message</button>
+            </form>
+            <p style="text-align: center; margin-top: 2rem; color: #6b7280; font-size: 0.9rem;">
+                Messages delivered directly to your inbox. No spam, 100% secure.
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <p><i class="fas fa-map-marker-alt"></i> Gus-Eleniyan Enterprises | Uso, Owo, Ondo State, Nigeria</p>
+        <p>&copy; 2025 All rights reserved | Fresh from farm to table</p><p>Designed by <a href="https://fourlinkx.github.io/">Fourlinkx</a></p>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div id="cartModal" class="cart-modal">
+        <div class="modal-content">
+            <span class="close" onclick="toggleCart()">&times;</span>
+            <h3><i class="fas fa-shopping-cart"></i> Your Cart</h3>
+            <div id="cartItems"></div>
+            <div id="cartTotal" style="font-size: 1.5rem; font-weight: bold; margin: 1rem 0; color: #dc2626; text-align: center;"></div>
+            <button class="btn" onclick="checkout()" style="width: 100%;">Proceed to Checkout</button>
+            <button class="btn btn-secondary" onclick="toggleCart()" style="width: 100%; margin-top: 1rem;">Continue Shopping</button>
+        </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div id="productModal" class="product-modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeProductModal()">&times;</span>
+            <div id="productDetails"></div>
+            <button class="btn" id="quickBuyBtn" style="width: 100%; margin-top: 1rem;">Quick Add to Cart</button>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkoutModal" class="checkout-modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeCheckout()">&times;</span>
+            <h3><i class="fas fa-credit-card"></i> Checkout</h3>
+            <form id="checkoutForm">
+                <input type="text" placeholder="Full Name" required>
+                <input type="tel" placeholder="Phone Number" required>
+                <input type="email" placeholder="Email Address" required>
+                <textarea placeholder="Delivery Address (Uso, Owo area)" rows="3" required></textarea>
+                <div style="margin: 1rem 0;">
+                    <label style="display: block; margin-bottom: 0.5rem;"><input type="radio" name="payment" value="transfer" checked> Bank Transfer</label>
+                    <label style="display: block;"><input type="radio" name="payment" value="paystack"> Paystack Card (Coming Soon)</label>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Place Order</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Products data
+        const products = [
+            { id: 0, name: 'Organic Yam', price: 5000, img: 'https://images.unsplash.com/photo-1607305385687-7ef1f522283b?w=400&h=220&fit=crop', desc: 'Freshly harvested, nutrient-rich yams straight from our fields in Uso, Owo.' },
+            { id: 1, name: 'Free-Range Poultry', price: 3500, img: 'https://images.unsplash.com/photo-1601001732060-0dddc0e912fe?w=400&h=220&fit=crop', desc: 'Healthy chickens raised sustainably with natural feed and care.' },
+            { id: 2, name: 'Pure Palm Oil', price: 2800, img: 'https://images.unsplash.com/photo-1606853739667-0b68492e998e?w=400&h=220&fit=crop', desc: '100% natural, locally pressed red palm oil. Rich in nutrients.' },
+            { id: 3, name: 'Plantain Chips Production', price: 1200, img: 'https://images.unsplash.com/photo-1587496476512-9e8f2d9a9d1a?w=400&h=220&fit=crop', desc: 'Crispy golden plantain chips made fresh daily with premium spices.' }
+        ];
+
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+        // Navigation
+        function toggleMenu() {
+            document.getElementById('nav-menu').classList.toggle('active');
+        }
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+                toggleMenu(); // Close mobile menu
+            });
+        });
+
+        // Scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        });
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Animated counters
+        function animateCounters() {
+            const counters = document.querySelectorAll('.stat-number');
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-target'));
+                const increment = target / 100;
+                let current = 0;
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        counter.textContent = target.toLocaleString();
+                        clearInterval(timer);
+                    } else {
+                        counter.textContent = Math.floor(current).toLocaleString();
+                    }
+                }, 20);
+            });
+        }
+
+        // Cart functions
+        function addToCart(productId) {
+            const product = products[productId];
+            const existing = cart.find(item => item.id === product.id);
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            showNotification(`${product.name} added to cart!`);
+        }
+
+        function updateCartCount() {
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartCount').textContent = count;
+        }
+
+        function toggleCart() {
+            document.getElementById('cartModal').style.display = 'block';
+            renderCart();
+        }
+
+        function renderCart() {
+            const cartItems = document.getElementById('cartItems');
+            const totalEl = document.getElementById('cartTotal');
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p style="text-align: center; color: #6b7280; padding: 2rem;">Your cart is empty. Start shopping!</p>';
+                totalEl.textContent = '';
+                return;
+            }
+
+            cartItems.innerHTML = cart.map(item => `
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; border-bottom: 1px solid #e5e7eb;">
+                    <div style="display: flex; align-items: center; gap: 1rem; flex: 1;">
+                        <img src="${item.img}" alt="${item.name}" style="width: 60px; height: 60px; object-fit: cover; border-radius: 12px;">
+                        <div>
+                            <div style="font-weight: 600;">${item.name}</div>
+                            <div style="color: #dc2626; font-weight: 700;">₦${(item.price * item.quantity).toLocaleString()}</div>
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <button onclick="updateQuantity(${item.id}, -1)" style="width: 32px; height: 32px; border-radius: 50%; background: #f3f4f6; border: none; font-weight: bold;">-</button>
+                        <span style="font-weight: 600; min-width: 20px; text-align: center;">${item.quantity}</span>
+                        <button onclick="updateQuantity(${item.id}, 1)" style="width: 32px; height: 32px; border-radius: 50%; background: #f3f4f6; border: none; font-weight: bold;">+</button>
+                        <button onclick="removeFromCart(${item.id})" style="background: #ef4444; color: white; border: none; border-radius: 50%; width: 32px; height: 32px; cursor: pointer;"><i class="fas fa-trash"></i></button>
+                    </div>
+                </div>
+            `).join('');
+
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            totalEl.textContent = `Total: ₦${total.toLocaleString()}`;
+        }
+
+        function updateQuantity(id, change) {
+            cart = cart.map(item => {
+                if (item.id === id) {
+                    item.quantity = Math.max(1, item.quantity + change);
+                }
+                return item;
+            });
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            renderCart();
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            renderCart();
+        }
+
+        function checkout() {
+            document.getElementById('cartModal').style.display = 'none';
+            document.getElementById('checkoutModal').style.display = 'block';
+        }
+
+        function closeCheckout() {
+            document.getElementById('checkoutModal').style.display = 'none';
+        }
+
+        // Product modal
+        function openProductModal(id) {
+            const product = products[id];
+            document.getElementById('productDetails').innerHTML = `
+                <img src="${product.img}" alt="${product.name}" style="width: 100%; height: 250px; object-fit: cover; border-radius: 16px; margin-bottom: 1.5rem;">
+                <h3 style="font-size: 2rem; color: #166534; margin-bottom: 1rem;">${product.name}</h3>
+                <p style="color: #6b7280; line-height: 1.7; margin-bottom: 2rem;">${product.desc}</p>
+                <div style="font-size: 2.5rem; color: #dc2626; font-weight: 900; margin-bottom: 2rem;">₦${product.price.toLocaleString()}</div>
+            `;
+            document.getElementById('quickBuyBtn').onclick = () => {
+                addToCart(id);
+                closeProductModal();
+            };
+            document.getElementById('productModal').style.display = 'block';
+        }
+
+        function closeProductModal() {
+            document.getElementById('productModal').style.display = 'none';
+        }
+
+        // Checkout form
+        document.getElementById('checkoutForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            showNotification('Order placed successfully! We will contact you within 24 hours to confirm payment & delivery.');
+            cart = [];
+            localStorage.removeItem('cart');
+            updateCartCount();
+            closeCheckout();
+        });
+
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed; top: 100px; right: 20px; background: #10b981; color: white; 
+                padding: 1.5rem 2rem; border-radius: 12px; box-shadow: 0 10px 30px rgba(16,185,129,0.4);
+                z-index: 4000; transform: translateX(400px); transition: transform 0.3s;
+                font-weight: 600; max-width: 350px;
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            setTimeout(() => notification.style.transform = 'translateX(0)', 100);
+            setTimeout(() => {
+                notification.style.transform = 'translateX(400px)';
+                setTimeout(() => document.body.removeChild(notification), 300);
+            }, 5000);
+        }
+
+        // Close modals on outside click
+        window.onclick = function(event) {
+            const modals = document.querySelectorAll('.cart-modal, .product-modal, .checkout-modal');
+            modals.forEach(modal => {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        }
+
+        // Initialize
+        window.addEventListener('load', () => {
+            updateCartCount();
+            if (document.getElementById('stats')) animateCounters();
+        });
+    </script>
+</body>
+</html>
